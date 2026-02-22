@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Quest</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="topbar card">
+      <div>
+        <h1>Study Quest</h1>
+        <p class="subtitle">宿題 × タイマー × RPG</p>
+      </div>
+      <div class="player-mini">
+        <div id="levelBadge">Lv.1</div>
+        <div class="mini-stats">
+          <span>XP: <strong id="xpText">0</strong></span>
+          <span>🪙 <strong id="coinText">0</strong></span>
+          <span>🔥 <strong id="streakText">0</strong>日</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card task-card">
+        <h2>課題管理</h2>
+        <form id="taskForm" class="task-form">
+          <input id="taskTitle" placeholder="課題名（例: 数学ワークP12）" required />
+          <input id="taskSubject" placeholder="科目（例: 数学）" required />
+          <input id="taskDue" type="date" required />
+          <button type="submit">追加</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+
+      <section class="card timer-card">
+        <h2>勉強タイマー</h2>
+        <div class="mode-toggle">
+          <button id="upModeBtn" class="active">カウントアップ</button>
+          <button id="downModeBtn">カウントダウン</button>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+
+        <div id="downConfig" class="down-config hidden">
+          <label>
+            目標時間（分）
+            <input id="downMinutes" type="number" min="1" value="25" />
+          </label>
+        </div>
+
+        <label class="task-link">
+          関連課題
+          <select id="taskSelect">
+            <option value="">(未選択)</option>
+          </select>
+        </label>
+
+        <div class="timer-actions">
+          <button id="startBtn" class="primary">開始</button>
+          <button id="stopBtn" disabled>停止・記録</button>
+          <button id="resetBtn">リセット</button>
+        </div>
+        <p id="rewardPreview" class="reward-preview"></p>
+      </section>
+
+      <section class="card stats-card">
+        <h2>プレイヤー成長</h2>
+        <div class="xp-bar-wrap">
+          <div id="xpBar" class="xp-bar"></div>
+        </div>
+        <p id="nextLevelText">次のレベルまで 100XP</p>
+
+        <div class="quests">
+          <h3>デイリークエスト</h3>
+          <ul>
+            <li id="questMinutes">☐ 30分勉強する</li>
+            <li id="questTask">☐ 課題を1つ完了する</li>
+          </ul>
+        </div>
+
+        <h3>今日の記録</h3>
+        <p>学習時間: <strong id="todayMinutes">0</strong> 分</p>
+        <p>完了課題: <strong id="doneTasks">0</strong> 件</p>
+      </section>
+
+      <section class="card history-card">
+        <h2>セッション履歴</h2>
+        <ul id="sessionList" class="session-list"></ul>
+      </section>
+    </main>
+
+    <template id="taskItemTemplate">
+      <li class="task-item">
+        <div>
+          <p class="task-title"></p>
+          <p class="task-meta"></p>
+        </div>
+        <div class="task-controls">
+          <button class="progress-btn">進行中</button>
+          <button class="done-btn">完了</button>
+          <button class="delete-btn">削除</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
